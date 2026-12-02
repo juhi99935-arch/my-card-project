@@ -23,20 +23,93 @@ body {
     column-gap: 15px;
 }
 
+.card {
+    position: relative;
+    break-inside: avoid;
+    margin: 0 0 15px;
+    overflow: hidden;
+}
+
 .gallery img {
     width: 100%;
     height: auto;
     display: block;
-    margin-bottom: 15px;
+    margin: 0;
     border-radius: 15px;
     border: 1px solid #ddd;
-    break-inside: avoid;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.gallery img:hover {
-    transform: scale(1.03);
+/* Image Hover Effect */
+
+.card:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.85);
 }
+
+/* Save and Download Buttons */
+
+.buttons {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 5px;
+    margin: 0;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Buttons Show on Hover */
+
+.card:hover .buttons {
+    opacity: 1;
+}
+
+.buttons button {
+    border: none;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #e60023;
+    color: white;
+}
+
+.buttons .download {
+    background: white;
+    color: black;
+    font-size: 20px;
+    width: 38px;
+    height: 38px;
+    padding: 5px;
+}
+
+/* More Button Image Ke Neeche */
+
+.more {
+    display: block;
+    margin: 8px 5px 5px auto;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: white;
+    color: black;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* More Button Hover */
+
+.more:hover {
+    background: #e60023;
+    color: white;
+    border-color: #e60023;
+}
+
+/* Responsive */
 
 @media (max-width: 1000px) {
     .gallery {
@@ -44,7 +117,7 @@ body {
     }
 }
 
-@media (max-width: 600px) {
+@media (min-width: 2000px) {
     .gallery {
         columns: 2;
     }
@@ -56,45 +129,103 @@ body {
 
 <div class="gallery">
 
-<img src="https://i.pinimg.com/1200x/08/cc/1e/08cc1e5a7e7aa6cc9fd515b7f9557c51.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/1200x/08/cc/1e/08cc1e5a7e7aa6cc9fd515b7f9557c51.jpg">
 
-<img src="https://i.pinimg.com/736x/09/d1/df/09d1dfd34c4cea33281790e026222f5e.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/09/d1/df/09d1dfd34c4cea33281790e026222f5e.jpg">
 
-<img src="https://i.pinimg.com/736x/2d/ff/80/2dff8081e51353a1344c6095aa855c89.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/2d/ff/80/2dff8081e51353a1344c6095aa855c89.jpg">
 
-<img src="https://i.pinimg.com/736x/73/89/a8/7389a800c17da5a6b01fae47bade1c44.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/73/89/a8/7389a800c17da5a6b01fae47bade1c44.jpg">
 
-<img src="https://i.pinimg.com/736x/c5/ed/72/c5ed72e3ddc6fb604e9b0f7d2755f62f.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/c5/ed/72/c5ed72e3ddc6fb604e9b0f7d2755f62f.jpg">
 
-<img src="https://i.pinimg.com/1200x/e8/05/7c/e8057c1abdf4e8869bf92da54751a1dc.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/1200x/e8/05/7c/e8057c1abdf4e8869bf92da54751a1dc.jpg">
 
-<img src="https://i.pinimg.com/736x/f4/76/87/f47687db06aef64adf1a777a9215e560.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/f4/76/87/f47687db06aef64adf1a777a9215e560.jpg">
 
-<img src="https://i.pinimg.com/1200x/96/9a/1c/969a1cbe7e58827ecc2181df2aa6a377.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/1200x/96/9a/1c/969a1cbe7e58827ecc2181df2aa6a377.jpg">
 
-<img src="https://i.pinimg.com/1200x/eb/4f/63/eb4f634f24d23330a0d4845c2aac25e0.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/1200x/eb/4f/63/eb4f634f24d23330a0d4845c2aac25e0.jpg">
 
-<img src="https://i.pinimg.com/736x/76/05/09/7605097169ce0a2c31f98b42feab0226.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/76/05/09/7605097169ce0a2c31f98b42feab0226.jpg">
 
-<img src="https://i.pinimg.com/originals/2d/56/ff/2d56ffcf7e8c9544ad313e9397e03b62.png" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/originals/2d/56/ff/2d56ffcf7e8c9544ad313e9397e03b62.png">
 
-<img src="https://i.pinimg.com/736x/57/19/91/57199162eaf44a1a2c84422a40912054.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/57/19/91/57199162eaf44a1a2c84422a40912054.jpg">
 
-<img src="https://i.pinimg.com/736x/56/40/5c/56405c346118e80e2789974c6313ad6f.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/56/40/5c/56405c346118e80e2789974c6313ad6f.jpg">
 
-<img src="https://i.pinimg.com/1200x/f6/bd/d1/f6bdd1b35d33dd0301f662278cff862c.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/1200x/f6/bd/d1/f6bdd1b35d33dd0301f662278cff862c.jpg">
 
-<img src="https://i.pinimg.com/1200x/17/04/6b/17046b2dbf21da3a74fad3a192aa0858.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/1200x/17/04/6b/17046b2dbf21da3a74fad3a192aa0858.jpg">
 
-<img src="https://i.pinimg.com/1200x/2c/ae/31/2cae3180695a4776a3d9e59425235ce5.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/1200x/2c/ae/31/2cae3180695a4776a3d9e59425235ce5.jpg">
 
-<img src="https://i.pinimg.com/1200x/a3/0e/fa/a30efa24067e43de33ff6c7379974d15.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/1200x/a3/0e/fa/a30efa24067e43de33ff6c7379974d15.jpg">
 
-<img src="https://i.pinimg.com/736x/89/3a/36/893a36df5b328268c3429e01ff5788ca.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/89/3a/36/893a36df5b328268c3429e01ff5788ca.jpg">
 
-<img src="https://i.pinimg.com/736x/03/7e/a4/037ea494bbbc2a2072a8e28982f189f8.jpg" style="margin: 30px; width: 400px; height: 400px;">
+<img src="https://i.pinimg.com/736x/03/7e/a4/037ea494bbbc2a2072a8e28982f189f8.jpg">
 
 </div>
+
+<script>
+
+// Automatically add buttons to all images
+
+document.querySelectorAll(".gallery img").forEach(function(img) {
+
+    let card = document.createElement("div");
+    card.className = "card";
+
+    img.parentNode.insertBefore(card, img);
+    card.appendChild(img);
+
+    // Save and Download buttons
+
+    let buttons = document.createElement("div");
+    buttons.className = "buttons";
+
+    let saveBtn = document.createElement("button");
+    saveBtn.textContent = "Save";
+
+    saveBtn.onclick = function() {
+        alert("Saved!");
+    };
+
+    let downloadBtn = document.createElement("button");
+    downloadBtn.className = "download";
+    downloadBtn.innerHTML = "&#8681;";
+    downloadBtn.title = "Download";
+
+    downloadBtn.onclick = function() {
+        let link = document.createElement("a");
+        link.href = img.src;
+        link.download = "Pinterest-image.jpg";
+        link.target = "_blank";
+        link.click();
+    };
+
+    buttons.appendChild(saveBtn);
+    buttons.appendChild(downloadBtn);
+
+    card.appendChild(buttons);
+
+    // More button below image
+
+    let moreBtn = document.createElement("button");
+    moreBtn.className = "more";
+    moreBtn.textContent = "⋯";
+
+    moreBtn.onclick = function() {
+        alert("More options!");
+    };
+
+    card.appendChild(moreBtn);
+
+});
+
+</script>
 
 </body>
 </html>
