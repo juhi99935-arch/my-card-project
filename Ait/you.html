@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Info Extractor</title>
+<style>
+:root{--bg:#0a0b0e;--panel:#13151b;--panel2:#0e1015;--line:#23262f;--text:#e8eaf0;--muted:#8b90a0;--red:#ff4040;--blue:#4c8dff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+header{text-align:center;padding:34px 16px 30px;background:linear-gradient(#151823,#10121a);border-bottom:1px solid var(--line)}
+.logo{width:48px;height:48px;border-radius:14px;background:var(--red);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 0 40px #ff404055}
+header h1{font-size:25px;font-weight:700}
+header p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.wrap{max-width:830px;margin:0 auto;padding:24px 16px 60px}
+.info{background:#0b1322;border:1px solid #1b2a48;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#aeb6c8;line-height:1.55;display:flex;gap:12px}
+.info b{color:#d6dbe8}.info .k{color:var(--red);font-weight:700}
+.info a{color:var(--red);font-weight:700;text-decoration:none}
+.info svg{flex:none;margin-top:2px}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:12px}
+.field{position:relative}
+.field>svg.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.field input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:14px 40px 14px 44px;font-size:14.5px;outline:none}
+.field input:focus{border-color:var(--red)}
+.field input::placeholder{color:#6d7282}
+.url{grid-column:1/-1}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;color:var(--muted);padding:6px}
+.go{background:var(--red);color:#fff;font-weight:700;font-size:15px;border-radius:10px;padding:0 26px;display:flex;align-items:center;gap:8px;transition:.2s}
+.go:hover{filter:brightness(1.12)}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:18px;padding:13px 16px;border-radius:10px;font-size:14px;display:none}
+.msg.err{display:block;background:#2a1315;border:1px solid #5a2328;color:#ffb3b8}
+.msg.ok{display:block;background:#0f2418;border:1px solid #1f5a37;color:#a7e8c3}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:22px;overflow:hidden;display:none}
+.card h2{font-size:13px;letter-spacing:1.5px;color:var(--muted);padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.card .body{padding:20px}
+.thumb{width:100%;border-radius:12px;display:block;background:#000;aspect-ratio:16/9;object-fit:cover}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{background:#1c1f29;border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:13px;color:var(--text);text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--red);color:#fff}
+.btn.sel{background:var(--red);border-color:var(--red)}
+.title{font-size:20px;font-weight:700;line-height:1.35}
+.chan{color:var(--muted);font-size:14px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:18px}.stat span{font-size:12px;color:var(--muted)}
+pre.desc{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.6;color:#cfd3df;max-height:320px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:#1c1f29;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;color:#cfd3df}
+.tag:hover{border-color:var(--red);color:#fff}
+.small{font-size:12.5px;color:var(--muted);margin-top:10px}
+.copy{background:#1c1f29;border:1px solid var(--line);border-radius:7px;padding:5px 11px;font-size:12px;color:var(--text);letter-spacing:0;text-transform:none}
+.copy:hover{border-color:var(--red)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1d2029;border:1px solid #333845;padding:11px 20px;border-radius:10px;transition:.3s;font-size:14px;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:600px){.form{grid-template-columns:1fr}.go{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></div>
+  <h1>YouTube Info Extractor</h1>
+  <p>Extract thumbnails, titles, descriptions &amp; tags from any YouTube video</p>
+</header>
+
+<div class="wrap">
+  <div class="info">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4c8dff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+    <div><b>Thumbnail</b> is extracted instantly &mdash; no API key needed. <b>Title, description, tags &amp; stats</b> require a free <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3 key</a>. Your API key is saved locally in your browser.</div>
+  </div>
+
+  <form class="form" id="form">
+    <div class="field url">
+      <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+      <input id="url" placeholder="Paste YouTube URL — youtube.com/watch?v=... or youtu.be/..." autocomplete="off">
+    </div>
+    <div class="field">
+      <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>
+      <input id="key" type="password" placeholder="YouTube Data API v3 Key (saved locally)" autocomplete="off">
+      <button type="button" class="eye" id="eye" title="Show / hide key">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+    <button class="go" id="go" type="submit">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span id="goTxt">Extract</span>
+    </button>
+  </form>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="card" id="cThumb">
+    <h2>THUMBNAIL</h2>
+    <div class="body">
+      <img class="thumb" id="thumb" alt="Thumbnail">
+      <div class="sizes" id="sizes"></div>
+      <div class="sizes">
+        <button class="btn" id="dl" type="button">Download</button>
+        <button class="btn" id="openImg" type="button">Open in new tab</button>
+        <button class="btn" id="copyImg" type="button">Copy image URL</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="cInfo">
+    <h2>VIDEO INFO <button class="copy" id="cpTitle" type="button">Copy title</button></h2>
+    <div class="body">
+      <div class="title" id="vTitle"></div>
+      <div class="chan" id="vChan"></div>
+      <div class="stats" id="vStats"></div>
+    </div>
+  </div>
+
+  <div class="card" id="cDesc">
+    <h2>DESCRIPTION <button class="copy" id="cpDesc" type="button">Copy</button></h2>
+    <div class="body"><pre class="desc" id="vDesc"></pre></div>
+  </div>
+
+  <div class="card" id="cTags">
+    <h2>TAGS <button class="copy" id="cpTags" type="button">Copy all</button></h2>
+    <div class="body"><div class="tags" id="vTags"></div><div class="small">Click a tag to copy it.</div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var state = { id:'', thumbs:[], cur:null, tags:[] };
+var SIZES = [
+  ['maxresdefault','Max (1280x720)'],
+  ['sddefault','SD (640x480)'],
+  ['hqdefault','HQ (480x360)'],
+  ['mqdefault','MQ (320x180)'],
+  ['default','Small (120x90)']
+];
+
+/* --- helpers --- */
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('show'); setTimeout(function(){e.classList.remove('show');},1800); }
+function copy(text, label){
+  var done=function(){ toast((label||'Text')+' copied'); };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,fallback); }
+  else fallback();
+  function fallback(){ var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} t.remove(); done(); }
+}
+function msg(type, text){ var m=$('msg'); m.className='msg '+(type||''); m.textContent=text||''; }
+function fmt(n){ return Number(n).toLocaleString('en-IN'); }
+function parseId(u){
+  u=(u||'').trim();
+  if(/^[\w-]{11}$/.test(u)) return u;
+  try{
+    if(!/^https?:\/\//i.test(u)) u='https://'+u;
+    var x=new URL(u), h=x.hostname.replace(/^www\.|^m\./,'');
+    if(h==='youtu.be') return x.pathname.slice(1).split('/')[0];
+    if(h.indexOf('youtube.com')>-1 || h.indexOf('youtube-nocookie.com')>-1){
+      if(x.searchParams.get('v')) return x.searchParams.get('v');
+      var p=x.pathname.split('/').filter(Boolean);
+      if(['shorts','embed','live','v'].indexOf(p[0])>-1) return p[1];
+    }
+  }catch(e){}
+  return '';
+}
+function parseDur(iso){
+  var m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'')||[];
+  var h=+m[1]||0, mi=+m[2]||0, s=+m[3]||0, p=function(n){return n<10?'0'+n:''+n;};
+  return h? h+':'+p(mi)+':'+p(s) : mi+':'+p(s);
+}
+function hide(){ ['cThumb','cInfo','cDesc','cTags'].forEach(function(i){$(i).style.display='none';}); }
+
+/* --- thumbnail --- */
+function showThumb(id){
+  state.id=id;
+  $('cThumb').style.display='block';
+  var box=$('sizes'); box.innerHTML='';
+  SIZES.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='btn'; b.textContent=s[1];
+    b.onclick=function(){ setThumb(s[0], b); };
+    box.appendChild(b);
+    if(i===0) setThumb(s[0], b);
+  });
+}
+function setThumb(name, btn){
+  var url='https://i.ytimg.com/vi/'+state.id+'/'+name+'.jpg';
+  state.cur=url;
+  var img=$('thumb');
+  img.onerror=function(){
+    if(name==='maxresdefault'){ // not every video has maxres
+      var next=$('sizes').children[1]; if(next){ next.click(); toast('Max quality not available, showing SD'); }
+    }
+  };
+  img.src=url;
+  Array.prototype.forEach.call($('sizes').children,function(b){b.classList.remove('sel');});
+  btn.classList.add('sel');
+}
+$('dl').onclick=function(){
+  if(!state.cur) return;
+  fetch(state.cur).then(function(r){return r.blob();}).then(function(b){
+    var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='thumbnail-'+state.id+'.jpg';
+    document.body.appendChild(a); a.click(); a.remove(); toast('Download started');
+  }).catch(function(){ window.open(state.cur,'_blank'); toast('Right-click the image and choose Save as'); });
+};
+$('openImg').onclick=function(){ if(state.cur) window.open(state.cur,'_blank'); };
+$('copyImg').onclick=function(){ if(state.cur) copy(state.cur,'Image URL'); };
+
+/* --- API --- */
+function fetchInfo(id, key){
+  var u='https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key);
+  return fetch(u).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error((j.error&&j.error.message)||'API error'); return j; }); });
+}
+function showInfo(v){
+  var s=v.snippet, st=v.statistics||{}, cd=v.contentDetails||{};
+  $('vTitle').textContent=s.title;
+  $('vChan').textContent=s.channelTitle+'  •  Published '+new Date(s.publishedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  var stats=$('vStats'); stats.innerHTML='';
+  [['Views',st.viewCount],['Likes',st.likeCount],['Comments',st.commentCount],['Duration',cd.duration?parseDur(cd.duration):null]].forEach(function(x){
+    if(x[1]===undefined||x[1]===null) return;
+    var d=document.createElement('div'); d.className='stat';
+    var b=document.createElement('b'); b.textContent=(x[0]==='Duration')?x[1]:fmt(x[1]);
+    var sp=document.createElement('span'); sp.textContent=x[0];
+    d.appendChild(b); d.appendChild(sp); stats.appendChild(d);
+  });
+  $('cInfo').style.display='block';
+  $('vDesc').textContent=s.description||'(No description)';
+  $('cDesc').style.display='block';
+  state.tags=s.tags||[];
+  var box=$('vTags'); box.innerHTML='';
+  if(!state.tags.length){ var n=document.createElement('span'); n.className='small'; n.textContent='This video has no public tags.'; box.appendChild(n); }
+  state.tags.forEach(function(t){
+    var e=document.createElement('span'); e.className='tag'; e.textContent=t;
+    e.onclick=function(){ copy(t,'Tag'); };
+    box.appendChild(e);
+  });
+  $('cTags').style.display='block';
+}
+$('cpTitle').onclick=function(){ copy($('vTitle').textContent,'Title'); };
+$('cpDesc').onclick=function(){ copy($('vDesc').textContent,'Description'); };
+$('cpTags').onclick=function(){ copy(state.tags.join(', '),'Tags'); };
+
+/* --- form --- */
+$('eye').onclick=function(){ var k=$('key'); k.type=(k.type==='password')?'text':'password'; };
+$('key').value=localStorage.getItem('yt_api_key')||'';
+$('form').onsubmit=function(e){
+  e.preventDefault();
+  var id=parseId($('url').value), key=$('key').value.trim();
+  hide(); msg('');
+  if(!id){ msg('err','Invalid YouTube URL. Please paste a valid video link.'); return; }
+  showThumb(id);
+  if(!key){ msg('ok','Thumbnail extracted. Add an API key to also get title, description, tags & stats.'); return; }
+  localStorage.setItem('yt_api_key',key);
+  $('go').disabled=true; $('goTxt').textContent='Loading...';
+  fetchInfo(id,key).then(function(j){
+    if(!j.items||!j.items.length){ msg('err','Video not found (private, deleted, or wrong link). Thumbnail is shown above.'); return; }
+    showInfo(j.items[0]);
+  }).catch(function(err){
+    msg('err','Could not fetch details: '+err.message);
+  }).then(function(){ $('go').disabled=false; $('goTxt').textContent='Extract'; });
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etsy Seller — Business Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #090d16;
+      --bg-sidebar: #0d121d;
+      --bg-card: #111827;
+      --bg-card-hover: #161f32;
+      --border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --orange: #f97316;
+      --orange-hover: #ea580c;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --red: #f43f5e;
+      --indigo: #6366f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 245px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0 0.4rem 1.4rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
+      color: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; color: var(--orange); text-transform: uppercase; }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-item a:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+    }
+
+    .nav-item.active a {
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+      color: #090d16;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.28);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--amber);
+      padding: 0.4rem 0.5rem 0.8rem;
+    }
+
+    .kbd {
+      background: #1e293b;
+      color: var(--text-muted);
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      border: 1px solid #334155;
+    }
+
+    .version-box {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+      padding-top: 0.4rem;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 1.5rem 1.75rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Welcome Banner */
+    .welcome-card {
+      background: linear-gradient(135deg, #111827 0%, #172033 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .welcome-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .welcome-title span { color: var(--amber); }
+    .welcome-sub { font-size: 0.85rem; color: var(--text-muted); }
+
+    .btn-group { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-orange { background: var(--amber); color: #0f172a; }
+    .btn-slate { background: #1e293b; color: var(--text-main); border: 1px solid #334155; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .kpi-value { font-size: 1.55rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .kpi-meta { font-size: 0.74rem; font-weight: 500; }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-indigo { color: #818cf8; }
+    .text-muted { color: var(--text-muted); }
+
+    .kpi-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .badge-green { background: rgba(16, 185, 129, 0.14); color: var(--green); }
+    .badge-red { background: rgba(244, 63, 94, 0.14); color: var(--red); }
+    .badge-indigo { background: rgba(99, 102, 241, 0.14); color: #818cf8; }
+    .badge-slate { background: rgba(148, 163, 184, 0.12); color: var(--text-main); }
+
+    /* Alert Banner */
+    .alert-banner {
+      background: rgba(120, 53, 15, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 0.95rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .alert-left { display: flex; align-items: center; gap: 0.85rem; }
+    .alert-icon { color: var(--amber); font-size: 1.25rem; }
+    .alert-title { font-size: 0.88rem; font-weight: 700; color: #fde68a; }
+    .alert-desc { font-size: 0.78rem; color: #fcd34d; opacity: 0.88; }
+
+    /* 3-Column Analytics Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .panel-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .product-item { margin-bottom: 0.95rem; }
+    .product-item:last-child { margin-bottom: 0; }
+    .product-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .product-sub { font-size: 0.72rem; color: var(--text-dim); margin-bottom: 0.4rem; }
+    .progress-track { height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .progress-fill-purple { height: 100%; background: var(--indigo); border-radius: 999px; }
+    .progress-fill-red { height: 100%; background: var(--red); border-radius: 999px; }
+
+    .customer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+    }
+    .customer-row:last-child { border-bottom: none; }
+    .customer-left { display: flex; align-items: center; gap: 0.75rem; }
+    .customer-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .customer-name { font-size: 0.82rem; font-weight: 600; }
+    .customer-sub { font-size: 0.7rem; color: var(--text-dim); }
+    .customer-amount { font-size: 0.85rem; font-weight: 700; }
+
+    .expense-row { margin-bottom: 0.8rem; }
+    .expense-row:last-child { margin-bottom: 0; }
+    .expense-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.35rem; }
+
+    /* Audit Trail */
+    .audit-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+
+    .audit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .secure-pill {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .audit-list { display: flex; flex-direction: column; gap: 0.55rem; }
+
+    .audit-row {
+      display: grid;
+      grid-template-columns: 190px 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+    }
+
+    .audit-warn { background: rgba(120, 53, 15, 0.2); border: 1px solid rgba(245, 158, 11, 0.22); }
+    .audit-warn .audit-type { color: var(--amber); font-weight: 700; }
+    .audit-warn .audit-msg { color: #fcd34d; }
+
+    .audit-danger { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; }
+    .audit-danger .audit-type { color: #be123c; font-weight: 700; }
+
+    .audit-sync { background: #161f32; border: 1px solid var(--border); }
+    .audit-sync .audit-type { color: var(--text-main); font-weight: 700; }
+    .audit-sync .audit-msg { color: var(--text-muted); }
+
+    .audit-status { font-size: 0.72rem; color: var(--text-dim); }
+    .audit-danger .audit-status { color: #9f1239; }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .audit-row { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2c.5 3.5-1.5 5.5-3 7.5-1 1.3-1.5 2.5-1.5 3.8A4.5 4.5 0 0 0 12 18a4.5 4.5 0 0 0 4.5-4.7c0-2.5-1.5-4.3-2.5-5.8-.3 1.4-1.2 2.2-2 2.5 0-2.2 0-5.2 0-8z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Etsy Seller</div>
+        <div class="brand-sub">BUSINESS TOOLKIT</div>
+      </div>
+    </div>
+
+    <ul class="nav-list">
+      <li class="nav-item active">
+        <a href="#dashboard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#inventory">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Inventory Stock
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#invoices">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Sales Invoices
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#expenses">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+          Expenses Ledger
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#profit">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+          Profit Modeling
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#fees">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          Etsy Fee Calculator
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#reports">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Reports Compiler
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#vba">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Excel VBA Developer
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Global Settings
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="shortcut-row">
+        <span style="display:inline-flex;align-items:center;gap:0.45rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          Keyboard Shortcuts
+        </span>
+        <span class="kbd">Ctrl+/</span>
+      </div>
+      <div class="version-box">
+        <div style="font-weight:600;color:#94a3b8;">Rustic Hearth Crafts</div>
+        <div style="font-family:monospace;">Offline Commercial v1.4.0</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Dashboard -->
+  <main class="main">
+    <!-- Welcome Banner -->
+    <section class="welcome-card">
+      <div>
+        <h1 class="welcome-title">Welcome back, <span>Rustic Hearth Crafts</span></h1>
+        <p class="welcome-sub">Your Etsy Business is healthy. Let's look at your offline logs and spreadsheet calculations.</p>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-orange">&#128717; Create Invoice</button>
+        <button type="button" class="btn btn-slate">&#9881; VBA Developer Hub</button>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Revenue</div>
+          <div class="kpi-value">$228.25</div>
+          <div class="kpi-meta text-green">&#8599; Direct Sales</div>
+        </div>
+        <div class="kpi-badge badge-green">$</div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Total Expenses</div>
+          <div class="kpi-value">$214.95</div>
+          <div class="kpi-meta text-red">&#8600; Ad &amp; Shipping Cost</div>
+        </div>
+        <div class="kpi-badge badge-red">&#8600;</div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Net Profit</div>
+          <div class="kpi-value">$-35.40</div>
+          <div class="kpi-meta text-indigo">Margin: -15.5%</div>
+        </div>
+        <div class="kpi-badge badge-indigo">&#8599;</div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-label">Inventory Value</div>
+          <div class="kpi-value">$729.20</div>
+          <div class="kpi-meta text-muted">115 Items Stocked</div>
+        </div>
+        <div class="kpi-badge badge-slate">&#128230;</div>
+      </div>
+    </section>
+
+    <!-- Inventory Alert Warning -->
+    <section class="alert-banner">
+      <div class="alert-left">
+        <div class="alert-icon">&#9888;</div>
+        <div>
+          <div class="alert-title">Inventory Alert Warning</div>
+          <div class="alert-desc">You have <strong>2</strong> product(s) running low, and <strong>1</strong> product(s) entirely out of stock. Stock replenishment is advised.</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-orange">Refill Stock &rarr;</button>
+    </section>
+
+    <!-- 3-Column Analytics -->
+    <section class="analytics-grid">
+      <!-- Top Selling Products -->
+      <div class="panel">
+        <div class="panel-title">&#128717; Top Selling Products</div>
+        <div class="product-item">
+          <div class="product-top"><span>Earthy Terracotta Coffee Mug</span><span>3 units</span></div>
+          <div class="product-sub">Revenue: $62.70</div>
+          <div class="progress-track"><div class="progress-fill-purple" style="width: 100%;"></div></div>
+        </div>
+        <div class="product-item">
+          <div class="product-top"><span>Hand-Poured Lavender Soy ...</span><span>2 units</span></div>
+          <div class="product-sub">Revenue: $28.80</div>
+          <div class="progress-track"><div class="progress-fill-purple" style="width: 66%;"></div></div>
+        </div>
+        <div class="product-item">
+          <div class="product-top"><span>Minimalist Sterling Silver Ring</span><span>1 units</span></div>
+          <div class="product-sub">Revenue: $28.00</div>
+          <div class="progress-track"><div class="progress-fill-purple" style="width: 33%;"></div></div>
+        </div>
+        <div class="product-item">
+          <div class="product-top"><span>Cozy Alpaca Wool Knitted Sc...</span><span>1 units</span></div>
+          <div class="product-sub">Revenue: $65.00</div>
+          <div class="progress-track"><div class="progress-fill-purple" style="width: 33%;"></div></div>
+        </div>
+      </div>
+
+      <!-- Loyal Customers -->
+      <div class="panel">
+        <div class="panel-title">&#128100; Loyal Customers</div>
+        <div class="customer-row">
+          <div class="customer-left">
+            <div class="customer-avatar">L</div>
+            <div>
+              <div class="customer-name">Liam Miller</div>
+              <div class="customer-sub">1 invoice(s)</div>
+            </div>
+          </div>
+          <div class="customer-amount">$95.86</div>
+        </div>
+        <div class="customer-row">
+          <div class="customer-left">
+            <div class="customer-avatar">E</div>
+            <div>
+              <div class="customer-name">Emily Watson</div>
+              <div class="customer-sub">1 invoice(s)</div>
+            </div>
+          </div>
+          <div class="customer-amount">$67.44</div>
+        </div>
+        <div class="customer-row">
+          <div class="customer-left">
+            <div class="customer-avatar">O</div>
+            <div>
+              <div class="customer-name">Olivia Smith</div>
+              <div class="customer-sub">1 invoice(s)</div>
+            </div>
+          </div>
+          <div class="customer-amount">$64.95</div>
+        </div>
+      </div>
+
+      <!-- Expense Distribution -->
+      <div class="panel">
+        <div class="panel-title">&#128201; Expense Distribution</div>
+        <div class="expense-row">
+          <div class="expense-top"><span>Advertising</span><span>$50.00</span></div>
+          <div class="progress-track"><div class="progress-fill-red" style="width: 24%;"></div></div>
+        </div>
+        <div class="expense-row">
+          <div class="expense-top"><span>Packaging</span><span>$48.50</span></div>
+          <div class="progress-track"><div class="progress-fill-red" style="width: 23%;"></div></div>
+        </div>
+        <div class="expense-row">
+          <div class="expense-top"><span>Marketing</span><span>$45.00</span></div>
+          <div class="progress-track"><div class="progress-fill-red" style="width: 21%;"></div></div>
+        </div>
+        <div class="expense-row">
+          <div class="expense-top"><span>Office</span><span>$32.15</span></div>
+          <div class="progress-track"><div class="progress-fill-red" style="width: 15%;"></div></div>
+        </div>
+        <div class="expense-row">
+          <div class="expense-top"><span>Shipping</span><span>$24.30</span></div>
+          <div class="progress-track"><div class="progress-fill-red" style="width: 12%;"></div></div>
+        </div>
+        <div class="expense-row">
+          <div class="expense-top"><span>Software</span><span>$15.00</span></div>
+          <div class="progress-track"><div class="progress-fill-red" style="width: 8%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Operations Audit Trail -->
+    <section class="audit-panel">
+      <div class="audit-header">
+        <div class="panel-title" style="margin-bottom: 0;">SYSTEM OPERATIONS AUDIT TRAIL</div>
+        <span class="secure-pill">Secure Local Log</span>
+      </div>
+      <div class="audit-list">
+        <div class="audit-row audit-warn">
+          <span class="audit-type">LOW STOCK TRIGGER</span>
+          <span class="audit-msg">Raw Amethyst Pendant Necklace (JW-AMY-PEND-02)...</span>
+          <span class="audit-status">Calculated</span>
+        </div>
+        <div class="audit-row audit-warn">
+          <span class="audit-type">LOW STOCK TRIGGER</span>
+          <span class="audit-msg">Speckled Turquoise Salad Bowl (CM-GLZ-BOWL-02) s...</span>
+          <span class="audit-status">Calculated</span>
+        </div>
+        <div class="audit-row audit-warn">
+          <span class="audit-type">LOW STOCK TRIGGER</span>
+          <span class="audit-msg">Hand-Poured Lavender Soy Candle (HD-SOY-LAV-01) ...</span>
+          <span class="audit-status">Calculated</span>
+        </div>
+        <div class="audit-row audit-danger">
+          <span class="audit-type">OUT OF STOCK TRIGGER</span>
+          <span class="audit-msg">Speckled Turquoise Salad Bowl (CM-GLZ-BOWL-02) i...</span>
+          <span class="audit-status">Calculated</span>
+        </div>
+        <div class="audit-row audit-sync">
+          <span class="audit-type">OFFLINE SYNC</span>
+          <span class="audit-msg">Toolkit local variables and Excel ListObjects validated.</span>
+          <span class="audit-status">Active</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
