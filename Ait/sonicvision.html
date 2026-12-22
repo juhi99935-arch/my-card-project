@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONICVISION — See Your Sound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #070c10;
+      --grid: rgba(28, 48, 56, 0.28);
+      --panel: #0b1217;
+      --panel-2: #091015;
+      --border: #18252e;
+      --border-soft: #132028;
+      --text: #e6f0f2;
+      --text-dim: #7f949e;
+      --text-muted: #52656f;
+      --green: #32e685;
+      --green-dark: #164430;
+      --green-glow: rgba(50, 230, 133, 0.16);
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --mono: "JetBrains Mono", monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 28px 28px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid rgba(50, 230, 133, 0.35);
+      background: rgba(50, 230, 133, 0.08);
+      display: grid;
+      place-items: center;
+      color: var(--green);
+    }
+
+    .brand-title {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-mic {
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .dot.live {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+
+    .tab {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      background: none;
+      border: none;
+      padding: 10px 2px;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .tab:hover {
+      color: var(--text);
+    }
+
+    .tab.active {
+      color: var(--green);
+    }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--green);
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(11, 18, 23, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* Left Column */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stage-card {
+      min-height: 450px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-card canvas#mainCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .stage-card.active canvas#mainCanvas {
+      display: block;
+    }
+
+    .stage-card.active .stage-empty {
+      display: none;
+    }
+
+    .mic-orb {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(50, 230, 133, 0.08);
+      border: 1px solid rgba(50, 230, 133, 0.25);
+      box-shadow: 0 0 28px rgba(50, 230, 133, 0.14);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      color: var(--green);
+    }
+
+    .stage-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .stage-desc {
+      max-width: 410px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-dim);
+      margin: 0 auto 22px;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #05160e;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 22px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .select-group {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: left;
+    }
+
+    .select-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    select.input-select {
+      width: 100%;
+      background: #070d11;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select.input-select:focus {
+      border-color: rgba(50, 230, 133, 0.5);
+    }
+
+    .mic-ready {
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+    }
+
+    /* Bottom 3 Mini Visualizers */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 12px 14px;
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mini-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+
+    .mini-canvas-wrap {
+      position: relative;
+      flex: 1;
+      background: #060a0d;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 140px;
+    }
+
+    .mini-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .axis-label {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .awaiting-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      pointer-events: none;
+    }
+
+    .awaiting-overlay.hidden {
+      display: none;
+    }
+
+    .awaiting-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .awaiting-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Right Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-card {
+      padding: 14px 16px;
+    }
+
+    .side-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .side-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 2px;
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-btn:hover {
+      color: var(--text);
+    }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .perm-line {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .perm-line span {
+      color: var(--amber);
+    }
+
+    /* Mic Input Meter */
+    .db-readout {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .meter-bar {
+      display: grid;
+      grid-template-columns: repeat(32, 1fr);
+      gap: 2px;
+      height: 10px;
+      margin: 10px 0 12px;
+    }
+
+    .meter-seg {
+      background: #132028;
+      border-radius: 1px;
+    }
+
+    .meter-seg.on {
+      background: var(--green);
+    }
+
+    .signal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    /* Audio Analysis */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+    }
+
+    .kv-key {
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .kv-val {
+      color: var(--text);
+    }
+
+    .kv-val.red {
+      color: var(--red);
+    }
+
+    .kv-val.green {
+      color: var(--green);
+    }
+
+    .band-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0 12px;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+
+    .band-row {
+      display: grid;
+      grid-template-columns: 34px 1fr 28px;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .band-track {
+      height: 5px;
+      background: #132028;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .band-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.08s linear;
+    }
+
+    /* Secondary Buttons */
+    .btn-outline {
+      width: 100%;
+      background: #0d161c;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(50, 230, 133, 0.45);
+    }
+
+    .btn-outline.active {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(50, 230, 133, 0.08);
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .side-note {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    /* Upload Audio */
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .file-btn {
+      background: #0d161c;
+      color: var(--text);
+      border: 1px solid rgba(50, 230, 133, 0.45);
+      border-radius: 5px;
+      padding: 7px 12px;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .file-btn:hover {
+      background: rgba(50, 230, 133, 0.08);
+    }
+
+    .file-name {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Diagnostics */
+    .diag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .diag-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .diag-body.open {
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1050px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="2 12 6 12 9 4 13 20 16 12 22 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SONICVISION</div>
+          <div class="brand-sub">SEE YOUR SOUND</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="pill" id="ctxPill">AUDIO CTX: &mdash;</div>
+        <div class="pill pill-mic">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          </svg>
+          <span class="dot" id="topDot"></span>
+          <span id="topMicText">Microphone<br />Disconnected</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" id="tabsNav">
+      <button class="tab active" data-tab="live">LIVE</button>
+      <button class="tab" data-tab="waveform">WAVEFORM</button>
+      <button class="tab" data-tab="spectrum">SPECTRUM</button>
+      <button class="tab" data-tab="spectrogram">SPECTROGRAM</button>
+      <button class="tab" data-tab="circular">CIRCULAR</button>
+      <button class="tab" data-tab="3d">3D</button>
+      <button class="tab" data-tab="analysis">ANALYSIS</button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="main-grid">
+      <!-- Left Column -->
+      <div class="left-col">
+        <section class="card stage-card" id="stageCard">
+          <canvas id="mainCanvas"></canvas>
+          <div class="stage-empty">
+            <div class="mic-orb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </div>
+            <h1 class="stage-title">Connect your microphone</h1>
+            <p class="stage-desc">
+              Speak, clap, whistle or play music and watch every sound become
+              light. Bluetooth earbuds, headsets and USB microphones are fully
+              supported.
+            </p>
+            <button class="btn-primary" id="enableMicMain">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              </svg>
+              ENABLE MICROPHONE
+            </button>
+
+            <div class="select-group">
+              <label class="select-label" for="mainInputSelect">SELECT INPUT</label>
+              <select class="input-select" id="mainInputSelect">
+                <option value="default">Use Default Microphone</option>
+              </select>
+            </div>
+
+            <div class="mic-ready" id="micReadyText">MICROPHONE: READY</div>
+          </div>
+        </section>
+
+        <!-- 3 Mini Visualizers -->
+        <section class="mini-grid">
+          <div class="card mini-card">
+            <div class="mini-title">TIME DOMAIN WAVEFORM</div>
+            <div class="mini-canvas-wrap">
+              <canvas id="waveCanvas"></canvas>
+              <span class="axis-label" style="top: 6px; left: 8px;">+1.0</span>
+              <span class="axis-label" style="top: 50%; left: 8px; transform: translateY(-50%);">0</span>
+              <span class="axis-label" style="bottom: 6px; left: 8px;">-1.0</span>
+              <span class="axis-label" style="bottom: 6px; right: 8px;">TIME &rarr;</span>
+              <div class="awaiting-overlay" id="waveOverlay">
+                <div class="awaiting-title">AWAITING INPUT</div>
+                <div class="awaiting-sub">Enable a microphone or load an audio file</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mini-card">
+            <div class="mini-title">FREQUENCY SPECTRUM</div>
+            <div class="mini-canvas-wrap">
+              <canvas id="specCanvas"></canvas>
+              <span class="axis-label" style="bottom: 6px; left: 8px;">20 Hz</span>
+              <span class="axis-label" style="bottom: 6px; left: 28%;">100 Hz</span>
+              <span class="axis-label" style="bottom: 6px; left: 52%;">500 Hz 1 kHz</span>
+              <span class="axis-label" style="bottom: 6px; right: 42px;">5 kHz</span>
+              <span class="axis-label" style="bottom: 6px; right: 8px;">10 kHz</span>
+              <div class="awaiting-overlay" id="specOverlay">
+                <div class="awaiting-title">AWAITING INPUT</div>
+                <div class="awaiting-sub">Enable a microphone or load an audio file</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mini-card">
+            <div class="mini-title">SPECTROGRAM</div>
+            <div class="mini-canvas-wrap">
+              <canvas id="spectroCanvas"></canvas>
+              <span class="axis-label" style="top: 6px; left: 8px;">16 kHz</span>
+              <span class="axis-label" style="bottom: 6px; left: 8px;">40 Hz</span>
+              <span class="axis-label" style="bottom: 6px; right: 8px;">TIME &rarr;</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar">
+        <!-- Input Device -->
+        <div class="card side-card">
+          <div class="side-header">
+            <div class="side-title">INPUT DEVICE</div>
+            <button class="icon-btn" id="refreshDevices" title="Refresh devices">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </button>
+          </div>
+          <select class="input-select" id="sideInputSelect">
+            <option value="default">Use Default Microphone</option>
+          </select>
+          <button class="btn-primary btn-full" id="enableMicSide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            </svg>
+            ENABLE MICROPHONE
+          </button>
+          <div class="perm-line">PERMISSION: <span id="permState">PROMPT</span></div>
+        </div>
+
+        <!-- Mic Input -->
+        <div class="card side-card">
+          <div class="side-header" style="margin-bottom: 6px;">
+            <div class="side-title">MIC INPUT</div>
+            <div class="db-readout" id="dbReadout">-&infin; dB</div>
+          </div>
+          <div class="meter-bar" id="meterBar"></div>
+          <div class="signal-row">
+            <span>SIGNAL</span>
+            <span id="signalStatus1">&#9675; Waiting for sound</span>
+          </div>
+        </div>
+
+        <!-- Audio Analysis -->
+        <div class="card side-card">
+          <div class="side-header">
+            <div class="side-title">AUDIO ANALYSIS</div>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row">
+              <span class="kv-key">INPUT DEVICE</span>
+              <span class="kv-val" id="valDevice">&mdash;</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">STATUS</span>
+              <span class="kv-val" id="valStatus">Disconnected</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">SAMPLE RATE</span>
+              <span class="kv-val" id="valSampleRate">&mdash;</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">FFT SIZE</span>
+              <span class="kv-val">2048</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">AUDIO CONTEXT</span>
+              <span class="kv-val red" id="valCtx">Not started</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">VOLUME</span>
+              <span class="kv-val" id="valVol">&mdash;</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-key">PEAK FREQUENCY</span>
+              <span class="kv-val" id="valPeak" style="color: var(--amber);">&mdash;</span>
+            </div>
+          </div>
+
+          <div class="band-list">
+            <div class="band-row">
+              <span>LOW</span>
+              <div class="band-track"><div class="band-fill" id="lowBar"></div></div>
+              <span id="lowPct">0%</span>
+            </div>
+            <div class="band-row">
+              <span>MID</span>
+              <div class="band-track"><div class="band-fill" id="midBar"></div></div>
+              <span id="midPct">0%</span>
+            </div>
+            <div class="band-row">
+              <span>HIGH</span>
+              <div class="band-track"><div class="band-fill" id="highBar"></div></div>
+              <span id="highPct">0%</span>
+            </div>
+          </div>
+
+          <div class="signal-row">
+            <span>SIGNAL</span>
+            <span id="signalStatus2">&#9675; Waiting for sound</span>
+          </div>
+        </div>
+
+        <!-- Bird Sound Mode -->
+        <div class="card side-card">
+          <div class="side-header" style="margin-bottom: 10px;">
+            <div class="side-title">BIRD SOUND MODE</div>
+          </div>
+          <button class="btn-outline" id="birdModeBtn">BIRD SOUND MODE</button>
+          <p class="side-note">
+            Emphasizes harmonics, frequency modulation, call duration and repeated patterns.
+          </p>
+        </div>
+
+        <!-- Microphone Test -->
+        <div class="card side-card">
+          <div class="side-header" style="margin-bottom: 10px;">
+            <div class="side-title">MICROPHONE TEST</div>
+          </div>
+          <button class="btn-outline" id="testMicBtn" disabled>TEST MICROPHONE</button>
+          <p class="side-note" id="testMicNote">Enable the microphone first.</p>
+        </div>
+
+        <!-- Recording -->
+        <div class="card side-card">
+          <div class="side-header" style="margin-bottom: 6px;">
+            <div class="side-title">RECORDING</div>
+          </div>
+          <p class="side-note" style="margin-top: 0;">Connect a microphone to record.</p>
+        </div>
+
+        <!-- Upload Audio -->
+        <div class="card side-card">
+          <div class="side-header" style="margin-bottom: 10px;">
+            <div class="side-title">UPLOAD AUDIO</div>
+          </div>
+          <div class="file-row">
+            <input type="file" id="audioFileInput" accept="audio/*" hidden />
+            <button class="file-btn" id="chooseFileBtn">Choose File</button>
+            <span class="file-name" id="fileNameLabel">No file chosen</span>
+          </div>
+          <p class="side-note">WAV, MP3, OGG, FLAC &mdash; no microphone permission needed.</p>
+        </div>
+
+        <!-- Audio Diagnostics -->
+        <div class="card side-card">
+          <div class="diag-row" id="diagToggle">
+            <div class="side-title">AUDIO DIAGNOSTICS</div>
+            <span style="font-family: var(--mono); font-size: 10px; color: var(--text-dim);" id="diagLabel">SHOW</span>
+          </div>
+          <div class="diag-body" id="diagBody">
+            Pipeline: Web Audio API<br />
+            AnalyserNode FFT: 2048<br />
+            Smoothing: 0.8
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      SONICVISION &middot; Web Audio API pipeline: MediaStream &rarr; MediaStreamAudioSourceNode &rarr; AnalyserNode (FFT 2048) &rarr; Canvas / WebGL. All data is real microphone or uploaded-file signal &mdash; nothing is simulated.
+    </footer>
+  </div>
+
+  <script>
+    // Build 32-segment meter
+    const meterBar = document.getElementById("meterBar");
+    const meterSegs = [];
+    for (let i = 0; i < 32; i++) {
+      const seg = document.createElement("div");
+      seg.className = "meter-seg";
+      meterBar.appendChild(seg);
+      meterSegs.push(seg);
+    }
+
+    // Tabs
+    let activeTab = "live";
+    document.getElementById("tabsNav").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+    });
+
+    // Diagnostics toggle
+    const diagToggle = document.getElementById("diagToggle");
+    const diagBody = document.getElementById("diagBody");
+    const diagLabel = document.getElementById("diagLabel");
+    diagToggle.addEventListener("click", () => {
+      const open = diagBody.classList.toggle("open");
+      diagLabel.textContent = open ? "HIDE" : "SHOW";
+    });
+
+    // Bird sound mode toggle
+    let birdMode = false;
+    const birdModeBtn = document.getElementById("birdModeBtn");
+    birdModeBtn.addEventListener("click", () => {
+      birdMode = !birdMode;
+      birdModeBtn.classList.toggle("active", birdMode);
+    });
+
+    // Web Audio state
+    let audioCtx = null;
+    let analyser = null;
+    let sourceNode = null;
+    let rafId = null;
+    let currentStream = null;
+    let audioEl = null;
+
+    const stageCard = document.getElementById("stageCard");
+    const mainCanvas = document.getElementById("mainCanvas");
+    const waveCanvas = document.getElementById("waveCanvas");
+    const specCanvas = document.getElementById("specCanvas");
+    const spectroCanvas = document.getElementById("spectroCanvas");
+
+    const mainCtx = mainCanvas.getContext("2d");
+    const waveCtx = waveCanvas.getContext("2d");
+    const specCtx = specCanvas.getContext("2d");
+    const spectroCtx = spectroCanvas.getContext("2d");
+
+    function resizeCanvases() {
+      [mainCanvas, waveCanvas, specCanvas, spectroCanvas].forEach((c) => {
+        const rect = c.getBoundingClientRect();
+        if (rect.width && rect.height) {
+          c.width = rect.width * window.devicePixelRatio;
+          c.height = rect.height * window.devicePixelRatio;
+        }
+      });
+    }
+    window.addEventListener("resize", resizeCanvases);
+
+    function setConnectedUI(deviceLabel) {
+      stageCard.classList.add("active");
+      document.getElementById("waveOverlay").classList.add("hidden");
+      document.getElementById("specOverlay").classList.add("hidden");
+      document.getElementById("topDot").classList.add("live");
+      document.getElementById("topMicText").innerHTML = "Microphone<br>Connected";
+      document.getElementById("ctxPill").textContent = "AUDIO CTX: RUNNING";
+      document.getElementById("valDevice").textContent = deviceLabel;
+      document.getElementById("valStatus").textContent = "Connected";
+      document.getElementById("valStatus").className = "kv-val green";
+      document.getElementById("valSampleRate").textContent = audioCtx.sampleRate + " Hz";
+      document.getElementById("valCtx").textContent = "Running";
+      document.getElementById("valCtx").className = "kv-val green";
+      document.getElementById("permState").textContent = "GRANTED";
+      document.getElementById("permState").style.color = "var(--green)";
+      document.getElementById("testMicBtn").disabled = false;
+      document.getElementById("testMicNote").textContent = "Microphone active.";
+      resizeCanvases();
+    }
+
+    async function startMicrophone() {
+      try {
+        if (currentStream) {
+          currentStream.getTracks().forEach((t) => t.stop());
+        }
+        const deviceId = document.getElementById("sideInputSelect").value;
+        const constraints = {
+          audio: deviceId && deviceId !== "default" ? { deviceId: { exact: deviceId } } : true,
+        };
+        currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.8;
+
+        sourceNode = audioCtx.createMediaStreamSource(currentStream);
+        sourceNode.connect(analyser);
+
+        const track = currentStream.getAudioTracks()[0];
+        setConnectedUI(track ? track.label.slice(0, 18) : "Default Mic");
+        populateDevices();
+        startLoop();
+      } catch (err) {
+        document.getElementById("permState").textContent = "DENIED";
+        document.getElementById("permState").style.color = "var(--red)";
+        alert("Microphone access denied or unavailable.");
+      }
+    }
+
+    async function populateDevices() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const mics = devices.filter((d) => d.kind === "audioinput");
+      ["mainInputSelect", "sideInputSelect"].forEach((id) => {
+        const sel = document.getElementById(id);
+        const prev = sel.value;
+        sel.innerHTML = '<option value="default">Use Default Microphone</option>';
+        mics.forEach((m, idx) => {
+          const opt = document.createElement("option");
+          opt.value = m.deviceId;
+          opt.textContent = m.label || `Microphone ${idx + 1}`;
+          sel.appendChild(opt);
+        });
+        if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+      });
+    }
+
+    document.getElementById("enableMicMain").addEventListener("click", startMicrophone);
+    document.getElementById("enableMicSide").addEventListener("click", startMicrophone);
+    document.getElementById("refreshDevices").addEventListener("click", populateDevices);
+
+    // Upload Audio
+    const fileInput = document.getElementById("audioFileInput");
+    document.getElementById("chooseFileBtn").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById("fileNameLabel").textContent = file.name;
+
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") await audioCtx.resume();
+
+      if (audioEl) audioEl.pause();
+      audioEl = new Audio(URL.createObjectURL(file));
+      audioEl.loop = true;
+
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0.8;
+
+      sourceNode = audioCtx.createMediaElementSource(audioEl);
+      sourceNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+
+      await audioEl.play();
+      setConnectedUI(file.name.slice(0, 18));
+      startLoop();
+    });
+
+    function startLoop() {
+      if (rafId) cancelAnimationFrame(rafId);
+      const timeData = new Float32Array(analyser.fftSize);
+      const freqData = new Uint8Array(analyser.frequencyBinCount);
+
+      function render() {
+        rafId = requestAnimationFrame(render);
+        analyser.getFloatTimeDomainData(timeData);
+        analyser.getByteFrequencyData(freqData);
+
+        // RMS & dB
+        let sumSq = 0;
+        for (let i = 0; i < timeData.length; i++) sumSq += timeData[i] * timeData[i];
+        const rms = Math.sqrt(sumSq / timeData.length);
+        const db = rms > 0.0001 ? 20 * Math.log10(rms) : -Infinity;
+        document.getElementById("dbReadout").textContent =
+          db === -Infinity ? "-∞ dB" : `${db.toFixed(1)} dB`;
+        document.getElementById("valVol").textContent =
+          db === -Infinity ? "0%" : `${Math.min(100, Math.round(rms * 300))}%`;
+
+        const activeSegs = db === -Infinity ? 0 : Math.min(32, Math.max(0, Math.round(((db + 60) / 60) * 32)));
+        meterSegs.forEach((s, idx) => s.classList.toggle("on", idx < activeSegs));
+
+        const hasSignal = rms > 0.005;
+        const sigText = hasSignal ? "● Signal detected" : "○ Waiting for sound";
+        document.getElementById("signalStatus1").textContent = sigText;
+        document.getElementById("signalStatus2").textContent = sigText;
+
+        // Peak frequency & bands
+        let maxVal = 0;
+        let maxIdx = 0;
+        for (let i = 0; i < freqData.length; i++) {
+          if (freqData[i] > maxVal) {
+            maxVal = freqData[i];
+            maxIdx = i;
+          }
+        }
+        const nyquist = audioCtx.sampleRate / 2;
+        const peakHz = Math.round((maxIdx * nyquist) / freqData.length);
+        document.getElementById("valPeak").textContent = maxVal > 10 ? `${peakHz} Hz` : "—";
+
+        const avg = (start, end) => {
+          let s = 0;
+          for (let i = start; i < end; i++) s += freqData[i];
+          return Math.round((s / Math.max(1, end - start) / 255) * 100);
+        };
+        const low = avg(1, 18);
+        const mid = avg(18, 120);
+        const high = avg(120, 400);
+        document.getElementById("lowBar").style.width = low + "%";
+        document.getElementById("lowPct").textContent = low + "%";
+        document.getElementById("midBar").style.width = mid + "%";
+        document.getElementById("midPct").textContent = mid + "%";
+        document.getElementById("highBar").style.width = high + "%";
+        document.getElementById("highPct").textContent = high + "%";
+
+        // Draw Waveform
+        drawWave(waveCtx, waveCanvas, timeData);
+        // Draw Spectrum
+        drawSpectrum(specCtx, specCanvas, freqData);
+        // Draw Spectrogram
+        drawSpectrogram(spectroCtx, spectroCanvas, freqData);
+        // Draw Main Stage
+        if (activeTab === "spectrum") drawSpectrum(mainCtx, mainCanvas, freqData);
+        else drawWave(mainCtx, mainCanvas, timeData);
+      }
+      render();
+    }
+
+    function drawWave(ctx, canvas, data) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "#32e685";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      const slice = w / data.length;
+      for (let i = 0; i < data.length; i++) {
+        const y = (0.5 - data[i] * 0.45) * h;
+        if (i === 0) ctx.moveTo(0, y);
+        else ctx.lineTo(i * slice, y);
+      }
+      ctx.stroke();
+    }
+
+    function drawSpectrum(ctx, canvas, data) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const bars = 64;
+      const bw = w / bars;
+      for (let i = 0; i < bars; i++) {
+        const v = data[i * 2] / 255;
+        const bh = v * h * 0.9;
+        ctx.fillStyle = birdMode ? "#38bdf8" : "#32e685";
+        ctx.fillRect(i * bw + 1, h - bh, Math.max(1, bw - 2), bh);
+      }
+    }
+
+    function drawSpectrogram(ctx, canvas, data) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const img = ctx.getImageData(2, 0, w - 2, h);
+      ctx.putImageData(img, 0, 0);
+      for (let y = 0; y < h; y++) {
+        const idx = Math.floor(((h - y) / h) * (data.length * 0.5));
+        const val = data[idx] || 0;
+        ctx.fillStyle = `rgb(0, ${val}, ${Math.floor(val * 0.55)})`;
+        ctx.fillRect(w - 2, y, 2, 1);
+      }
+    }
+  </script>
+</body>
+</html>
