@@ -108,6 +108,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .toast.show{transform:translateX(-50%) translateY(0)}
 
 @media(max-width:1100px){.layout{grid-template-columns:1fr}.viz{height:420px}.play{margin-left:0}}
+html,body{overflow-x:hidden;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+@media(max-width:600px){
+  body{padding:12px}
+  .viz{height:300px}
+  header,.topbar,.controls{flex-wrap:wrap;gap:8px}
+}
 </style>
 </head>
 <body>

@@ -2105,3 +2105,42 @@ body {
   text-decoration: none;
   z-index: 999;
 }
+
+/* Global Mobile Responsiveness Enhancements */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .container,
+  .container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .floating-top-btn {
+    left: 12px;
+    bottom: 14px;
+    width: 38px;
+    height: 38px;
+  }
+  .floating-wa-btn,
+  .whatsapp-fab {
+    right: 12px;
+    bottom: 14px;
+    width: 48px;
+    height: 48px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

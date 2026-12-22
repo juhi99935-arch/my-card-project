@@ -373,6 +373,12 @@
       .kpi-grid { grid-template-columns: 1fr; }
       .audit-row { grid-template-columns: 1fr; gap: 0.25rem; }
     }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg, canvas, video { max-width: 100%; }
+  @media (max-width: 600px) {
+    .container, .wrap, main { padding-left: 14px; padding-right: 14px; }
+    header, .header, .toolbar, .tabs { flex-wrap: wrap; gap: 8px; }
+  }
   </style>
 </head>
 <body>

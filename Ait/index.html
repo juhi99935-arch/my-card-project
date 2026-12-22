@@ -372,6 +372,11 @@
         flex-direction: column;
       }
     }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg, canvas, video { max-width: 100%; }
+  @media (max-width: 560px) {
+    .container, main, section { padding-left: 14px; padding-right: 14px; }
+  }
   </style>
 </head>
 <body>

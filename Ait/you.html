@@ -55,6 +55,11 @@ pre.desc{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-siz
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1d2029;border:1px solid #333845;padding:11px 20px;border-radius:10px;transition:.3s;font-size:14px;z-index:9}
 .toast.show{transform:translateX(-50%) translateY(0)}
 @media(max-width:600px){.form{grid-template-columns:1fr}.go{padding:14px}}
+html,body{overflow-x:hidden;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+@media(max-width:600px){
+  body{padding:12px}
+}
 </style>
 </head>
 <body>

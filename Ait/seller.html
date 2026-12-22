@@ -136,6 +136,12 @@ input:focus{border-color:var(--red)}
  .card,.poster{flex-basis:140px;width:140px}.poster{height:210px}
  .dots{bottom:230px}
 }
+html,body{overflow-x:hidden;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+@media(max-width:600px){
+  .wrap,.container,main{padding-left:12px;padding-right:12px}
+  header,.topbar,.actions{flex-wrap:wrap;gap:8px}
+}
 </style>
 </head>
 <body>

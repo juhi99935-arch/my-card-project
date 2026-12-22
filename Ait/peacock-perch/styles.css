@@ -532,3 +532,19 @@ body {
 @media (max-width: 960px) {
   .pp-host-card, .pp-trust-grid, .pp-footer-grid { grid-template-columns: 1fr; }
 }
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+img, svg, video, iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .pp-highlights-grid { grid-template-columns: 1fr; }
+  .pp-host-card { padding: 1.4rem; border-radius: 18px; gap: 1.25rem; }
+  .pp-cta-banner { margin: 1.5rem 1rem 2rem; padding: 2.5rem 1.25rem; border-radius: 20px; }
+  .pp-footer { padding: 2.5rem 1rem 1.25rem; }
+}
