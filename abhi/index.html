@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peacock Perch — Spacez Villas, Mumbai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-cream: #f4efe6;
+      --espresso: #241409;
+      --emerald: #0b3b2e;
+      --gold: #d4a857;
+      --gold-btn: #c89d54;
+      --gold-btn-hover: #d8ad62;
+      --text-dark: #1e1814;
+      --text-body: #5a4e44;
+      --text-muted: #8a7e72;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0;
+      padding: 0 32px;
+    }
+
+    /* Hero Section */
+    .hero-wrapper {
+      max-width: 1120px;
+      margin: 0;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 0 44px;
+      color: #ffffff;
+      background-image: linear-gradient(
+          to bottom,
+          rgba(20, 12, 6, 0.65) 0%,
+          rgba(20, 12, 6, 0.15) 45%,
+          rgba(20, 12, 6, 0.82) 100%
+        ),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
+    }
+
+    .rating-badge {
+      border: 1px solid rgba(212, 168, 87, 0.55);
+      background: rgba(20, 12, 6, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #f4efe6;
+      white-space: nowrap;
+    }
+
+    .rating-badge strong {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .hero-bottom {
+      margin-top: 120px;
+      max-width: 600px;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(44px, 6vw, 68px);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      background-color: var(--espresso);
+      color: #ffffff;
+      padding: 28px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Intro & Gallery */
+    .intro-section {
+      padding: 64px 0 40px;
+    }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.2vw, 34px);
+      font-weight: 400;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .intro-text {
+      max-width: 820px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--text-body);
+      margin-bottom: 36px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background-color: #d9d0c1;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 32px 16px 14px;
+      background: linear-gradient(to top, rgba(18, 12, 8, 0.82), transparent);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    /* Amenities Card */
+    .amenities-section {
+      padding: 16px 0 32px;
+    }
+
+    .amenities-card {
+      background-color: var(--emerald);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 44px 48px;
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .amenity-col h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .amenity-list {
+      list-style: none;
+    }
+
+    .amenity-list li {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .amenity-list li:first-child {
+      padding-top: 4px;
+    }
+
+    /* CTA Banner */
+    .cta-section {
+      padding: 8px 0 48px;
+    }
+
+    .cta-card {
+      background-color: var(--espresso);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 40px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .cta-sub {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .cta-availability {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      color: var(--gold);
+    }
+
+    .btn-reserve {
+      display: inline-block;
+      background-color: var(--gold-btn);
+      color: var(--text-dark);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 13px 34px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-reserve:hover {
+      background-color: var(--gold-btn-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid rgba(30, 24, 20, 0.08);
+      padding: 24px 0 36px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .gallery-grid,
+      .amenities-grid {
+        grid-template-columns: 1fr;
+      }
+      .amenities-card,
+      .cta-card {
+        padding: 32px 28px;
+      }
+      .cta-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cta-actions {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 20px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-top {
+        flex-direction: column;
+      }
+    }
+  html, body { overflow-x: hidden; max-width: 100%; }
+  img, svg, canvas, video { max-width: 100%; }
+  @media (max-width: 560px) {
+    .container, main, section { padding-left: 14px; padding-right: 14px; }
+  }
+  </style>
+</head>
+<body>
+  <div class="hero-wrapper">
+    <!-- Hero -->
+    <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="brand-name">Spacez Villas</div>
+          <div class="brand-sub">curated stays, Mumbai</div>
+        </div>
+        <div class="rating-badge"><strong>5.0</strong> rated &middot; 5 reviews</div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-kicker">Now taking bookings &mdash; Chembur, Mumbai</div>
+        <h1 class="hero-title">Peacock Perch</h1>
+        <p class="hero-desc">
+          A five-bedroom bungalow wrapped in walnut panelling, jewel-tone velvet
+          and brass &mdash; an old-Bombay soul made for gathering.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">guests</div>
+        </div>
+        <div>
+          <div class="stat-num">5</div>
+          <div class="stat-label">bedrooms, en-suite</div>
+        </div>
+        <div>
+          <div class="stat-num">10</div>
+          <div class="stat-label">beds</div>
+        </div>
+        <div>
+          <div class="stat-num">4</div>
+          <div class="stat-label">bathrooms</div>
+        </div>
+        <div>
+          <div class="stat-num">2</div>
+          <div class="stat-label">private lounges</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- Intro & Gallery -->
+  <section class="intro-section">
+    <div class="container">
+      <h2 class="section-heading">A retro-luxe retreat, tucked into a quiet lane</h2>
+      <p class="intro-text">
+        Every room carries its own bold, wood-clad character: deep walnut
+        headboards, brick-and-stone textures and soft brass light against crisp
+        white linen. Beyond the five en-suite bedrooms, the home opens onto a
+        sunlit living lounge, a second relaxed sitting room, an eight-seater
+        dining table and a private balcony &mdash; space enough for a family
+        reunion, a milestone celebration, or a long, unhurried holiday together.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img
+            src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80"
+            alt="Primary bedroom suite"
+          />
+          <div class="gallery-caption">Primary bedroom suite</div>
+        </div>
+        <div class="gallery-card">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+            alt="Living and dining lounge"
+          />
+          <div class="gallery-caption">Living and dining lounge</div>
+        </div>
+        <div class="gallery-card">
+          <img
+            src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80"
+            alt="Second bedroom suite"
+          />
+          <div class="gallery-caption">Second bedroom suite</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="amenities-section">
+    <div class="container">
+      <div class="amenities-card">
+        <div class="amenities-grid">
+          <div class="amenity-col">
+            <h3>Comfort</h3>
+            <ul class="amenity-list">
+              <li>Air conditioning and ceiling fans throughout</li>
+              <li>Fully equipped kitchen</li>
+              <li>Washing machine</li>
+              <li>High-speed wifi</li>
+            </ul>
+          </div>
+          <div class="amenity-col">
+            <h3>Convenience</h3>
+            <ul class="amenity-list">
+              <li>Free parking on premises</li>
+              <li>Self check-in with building staff</li>
+              <li>Private balcony overlooking the lane</li>
+              <li>26 amenities in total</li>
+            </ul>
+          </div>
+          <div class="amenity-col">
+            <h3>Location</h3>
+            <ul class="amenity-list">
+              <li>Quiet residential lane in Chembur</li>
+              <li>Rated 5.0 for location by every guest</li>
+              <li>Easy reach of central Mumbai</li>
+              <li>Hosted by Spacez, 3 years hosting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div>
+          <h2 class="cta-title">Book Peacock Perch for your next stay</h2>
+          <p class="cta-sub">
+            Ideal for family gatherings, celebrations and long weekends in Mumbai
+          </p>
+        </div>
+        <div class="cta-actions">
+          <div class="cta-availability">Available on Airbnb &middot; Spacez Villas</div>
+          <a href="#reserve" class="btn-reserve">Reserve now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>Peacock Perch &middot; Chembur, Mumbai, India</div>
+        <div>Hosted by Spacez Villas &middot; Response rate 97%</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

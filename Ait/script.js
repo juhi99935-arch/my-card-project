@@ -95,40 +95,32 @@ document.addEventListener('DOMContentLoaded', () => {
       modal.show();
     });
   });
-});
 
-
-// FAQ Search Filter
-const faqSearchInput = document.getElementById('faqSearchInput');
-if (faqSearchInput) {
-  faqSearchInput.addEventListener('input', (e) => {
-    const query = e.target.value.trim().toLowerCase();
-    document.querySelectorAll('.faq-item').forEach((item) => {
-      const text = item.textContent.toLowerCase();
-      item.style.display = text.includes(query) ? '' : 'none';
+  // FAQ Search Filter
+  const faqSearch = document.getElementById('faqSearch');
+  if (faqSearch) {
+    faqSearch.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#aitFaqAccordion .faq-item').forEach((item) => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(query) ? '' : 'none';
+      });
     });
-  });
-}
+  }
 
-// Contact Form -> WhatsApp
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('fullName').value.trim();
-    const business = document.getElementById('businessName').value.trim();
-    const phone = document.getElementById('phoneNumber').value.trim();
-    const service = document.getElementById('serviceRequired').value;
-    const details = document.getElementById('projectDetails').value.trim();
+  // Contact Form -> WhatsApp
+  const whatsappInquiryForm = document.getElementById('whatsappInquiryForm');
+  if (whatsappInquiryForm) {
+    whatsappInquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inqName')?.value.trim() || '';
+      const business = document.getElementById('inqBusiness')?.value.trim() || 'N/A';
+      const phone = document.getElementById('inqPhone')?.value.trim() || '';
+      const service = document.getElementById('inqService')?.value || '';
+      const details = document.getElementById('inqDetails')?.value.trim() || 'N/A';
 
-    const message =
-      `Hi Abhi IT Solutions, I have a new inquiry:%0A` +
-      `*Name:* ${encodeURIComponent(name)}%0A` +
-      (business ? `*Business:* ${encodeURIComponent(business)}%0A` : '') +
-      `*Phone:* ${encodeURIComponent(phone)}%0A` +
-      `*Service:* ${encodeURIComponent(service)}%0A` +
-      (details ? `*Details:* ${encodeURIComponent(details)}` : '');
-
-    window.open(`https://wa.me/919635033854?text=${message}`, '_blank', 'noopener,noreferrer');
-  });
-}
+      const msg = `Hi Abhi IT Solutions!%0A*New Project Inquiry*%0AName: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(business)}%0APhone: ${encodeURIComponent(phone)}%0AService: ${encodeURIComponent(service)}%0ADetails: ${encodeURIComponent(details)}`;
+      window.open(`https://wa.me/919635033854?text=${msg}`, '_blank', 'noopener,noreferrer');
+    });
+  }
+});

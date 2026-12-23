@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===== Booking card + host card side by side ===== */
+    .pp-overview .pp-overview-grid{display:grid !important;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+    .pp-overview-left .pp-host-card{margin-top:28px}
+    .pp-book-col{position:sticky;top:96px}
+    .pp-book-card{background:#fff;border:1px solid #e7e2d6;border-radius:24px;padding:26px;box-shadow:0 18px 40px rgba(10,30,22,.10);font-family:'Plus Jakarta Sans',sans-serif;color:#0b1d16}
+    .pp-book-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+    .pp-book-price{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700}
+    .pp-book-price span{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:#7a6a4f;font-weight:600}
+    .pp-book-rate{font-size:.85rem;font-weight:600}
+    .pp-book-box{border:1px solid #ddd6c6;border-radius:16px;overflow:hidden}
+    .pp-book-dates{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ddd6c6}
+    .pp-book-dates label{padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+    .pp-book-dates label+label{border-left:1px solid #ddd6c6}
+    .pp-book-dates span,.pp-book-guests>span{font-size:.68rem;font-weight:700;letter-spacing:.08em}
+    .pp-book-dates input{border:0;background:transparent;font:inherit;font-size:.95rem;padding:0;color:#0b1d16;width:100%}
+    .pp-book-guests{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+    .pp-guest-ctl{display:flex;align-items:center;gap:12px}
+    .pp-guest-ctl strong{font-size:.9rem;min-width:56px;text-align:center}
+    .pp-guest-ctl button{width:38px;height:38px;border-radius:50%;border:1px solid #cfc7b3;background:#fff;font-size:1.2rem;cursor:pointer;line-height:1}
+    .pp-book-btn{display:block;text-align:center;margin-top:18px;background:#0b1d16;color:#fff;font-weight:700;padding:16px;border-radius:999px;text-decoration:none}
+    .pp-book-note{text-align:center;font-size:.8rem;color:#6b665a;margin:12px 0 18px}
+    .pp-book-lines{border-top:1px dashed #d8d1bf;padding-top:16px;display:grid;gap:12px;font-size:.92rem}
+    .pp-book-lines>div{display:flex;justify-content:space-between}
+    .pp-book-total{border-top:1px solid #e7e2d6;padding-top:14px;font-weight:700;font-size:1rem}
+
+    /* ===== Dark full-bleed CTA + Footer ===== */
+    .pp-end{padding:64px 0 32px;background:#071610;color:#d9d6c8;font-family:'Plus Jakarta Sans',sans-serif}
+    .pp-end .pp-container{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+    .pp-end-cta{text-align:center;padding:64px 40px;border-radius:28px;border:1px solid rgba(227,199,122,.16);background:radial-gradient(circle at 14% 18%,rgba(84,108,64,.36),transparent 46%),linear-gradient(135deg,#0d2b1f 0%,#092017 100%);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+    .pp-end-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;color:#fff;margin:14px auto 28px;max-width:720px}
+    .pp-end-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .pp-end-outline{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:600}
+    .pp-end-outline:hover{border-color:#e3c77a;color:#e3c77a}
+    .pp-end-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding:56px 0 40px}
+    .pp-end-brand{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:#fff;margin-bottom:14px}
+    .pp-end-logo{width:36px;height:36px;border-radius:50%;border:1px solid rgba(227,199,122,.45);background:rgba(227,199,122,.08);display:inline-flex;align-items:center;justify-content:center;color:#e3c77a;flex-shrink:0}
+    .pp-end-desc{font-size:.9rem;line-height:1.65;color:#aab2a8;max-width:300px;margin:0}
+    .pp-end-head{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:#e3c77a;margin-bottom:14px}
+    .pp-end-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.9rem;color:#aab2a8}
+    .pp-end-grid a{color:#aab2a8;text-decoration:none}
+    .pp-end-grid a:hover{color:#e3c77a}
+    .pp-end-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(227,199,122,.16);padding-top:20px;font-size:.8rem;color:#8d968b}
+
+    @media (max-width:960px){
+      .pp-overview .pp-overview-grid{grid-template-columns:1fr}
+      .pp-book-col{position:static}
+      .pp-end-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:560px){
+      .pp-end-cta{padding:44px 24px;border-radius:22px}
+      .pp-end-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="pp-nav">
+    <div class="pp-container pp-nav-inner">
+      <a href="#" class="pp-brand">
+        <span class="pp-brand-icon" aria-hidden="true">&#10047;</span>
+        <span>
+          <span class="pp-brand-name">Peacock Perch</span>
+          <span class="pp-brand-loc">CHEMBUR &middot; MUMBAI</span>
+        </span>
+      </a>
+      <nav class="pp-links">
+        <a href="#villa">The Villa</a>
+        <a href="#bedrooms">Bedrooms</a>
+        <a href="#spaces">Spaces</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <a href="#booking" class="pp-btn-gold">Book your stay</a>
+    </div>
+  </header>
+
+  <!-- Hero Gallery -->
+  <section class="pp-gallery-wrap">
+    <div class="pp-container">
+      <div class="pp-gallery">
+        <div class="pp-gallery-main">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="The Grand Living Lounge">
+          <span class="pp-img-pill">The Grand Living Lounge</span>
+        </div>
+        
+        <div class="pp-gallery-grid">
+          <div class="pp-gallery-item"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80" alt="The Library Lounge"></div>
+          <div class="pp-gallery-item"><img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="Emerald Suite"></div>
+          <div class="pp-gallery-item"><img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80" alt="Eight-Seater Dining Room"></div>
+          <div class="pp-gallery-item"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=700&q=80" alt="Walnut Room"></div>
+        </div>
+      </div>
+
+      <div class="pp-gallery-actions">
+        <span class="pp-rating-pill">&#9733; 5.0 <span>(6 reviews)</span></span>
+        <a href="#spaces" class="pp-photos-btn">&#9638; Show all photos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Property Header & Booking -->
+  <section id="booking" class="pp-overview">
+    <div class="pp-container pp-overview-grid">
+      <div class="pp-overview-left">
+        <div class="pp-eyebrow">ENTIRE BUNGALOW &middot; CHEMBUR, MUMBAI</div>
+        <h1 class="pp-hero-title">Peacock Perch</h1>
+        <p class="pp-hero-italic">An old-Bombay, retro-luxe five-bedroom bungalow</p>
+
+        <div class="pp-host-row">
+          <span>Entire bungalow hosted by Spacez Villas &middot; Self check-in with building staff</span>
+          <button type="button" class="pp-share-btn" onclick="navigator.clipboard?.writeText(location.href)">Share</button>
+        </div>
+
+        <div class="pp-stats-bar">
+          <span>12 guests</span>
+          <span>5 bedrooms</span>
+          <span>10 beds</span>
+          <span>4 bathrooms</span>
+          <span>Entire home</span>
+          <span class="pp-fav-pill">&#9733; Guest favourite &middot; 5.0</span>
+        </div>
+
+        <div class="pp-highlights-grid">
+          <div class="pp-highlight-card">
+            <div class="pp-hl-icon">&#128273;</div>
+            <h3>Self check-in</h3>
+            <p>Check in with the building staff &mdash; arrival is effortless, day or night.</p>
+          </div>
+          <div class="pp-highlight-card">
+            <div class="pp-hl-icon">&#128205;</div>
+            <h3>Unbeatable location</h3>
+            <p>100% of recent guests rated this location 5 stars.</p>
+          </div>
+          <div class="pp-highlight-card">
+            <div class="pp-hl-icon">&#128663;</div>
+            <h3>Park for free</h3>
+            <p>One of the few places in the area with free on-premises parking.</p>
+          </div>
+          <div class="pp-highlight-card">
+            <div class="pp-hl-icon">&#9734;</div>
+            <h3>5.0 guest rating</h3>
+            <p>Every stay rated five stars &mdash; hosted by Spacez Villas, 3 years hosting.</p>
+          </div>
+        </div>
+
+        <div class="pp-host-card">
+          <div class="pp-host-left">
+            <div class="pp-sv-badge">SV</div>
+            <h3>Hosted by Spacez Villas</h3>
+            <div class="pp-host-meta">3 years hosting &middot; Superhost-rated stays</div>
+            <div class="pp-host-rating">&#9733; 5.0 &middot; 6 reviews</div>
+          </div>
+          <p class="pp-host-bio">Spacez Villas curates characterful homes across Mumbai &mdash; places with soul, dressed in timber, brass and colour. Every stay includes a dedicated villa team for check-in, housekeeping and anything you need, so you can simply arrive and exhale.</p>
+          <div>
+            <a href="#booking" class="pp-btn-gold">Contact host</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="pp-book-col">
+        <div class="pp-book-card">
+          <div class="pp-book-head">
+            <div class="pp-book-price">&#8377;16,499 <span>/ night</span></div>
+            <div class="pp-book-rate">&#9733; 5.0 &middot; 6 reviews</div>
+          </div>
+          <div class="pp-book-box">
+            <div class="pp-book-dates">
+              <label><span>CHECK-IN</span><input type="date" id="ciDate" value="2026-10-23"></label>
+              <label><span>CHECK-OUT</span><input type="date" id="coDate" value="2026-10-25"></label>
+            </div>
+            <div class="pp-book-guests">
+              <span>GUESTS</span>
+              <div class="pp-guest-ctl">
+                <button type="button" id="guestMinus" aria-label="Fewer guests">&minus;</button>
+                <strong id="guestCount">4 guests</strong>
+                <button type="button" id="guestPlus" aria-label="More guests">+</button>
+              </div>
+            </div>
+          </div>
+          <a href="#booking" class="pp-book-btn">Reserve Peacock Perch</a>
+          <p class="pp-book-note">You won&rsquo;t be charged yet &mdash; pay only after the host confirms.</p>
+          <div class="pp-book-lines">
+            <div><span id="nightsLbl">&#8377;16,499 &times; 2 nights</span><span id="nightsAmt">&#8377;32,998</span></div>
+            <div><span>Cleaning fee</span><span>&#8377;2,499</span></div>
+            <div><span>Service fee</span><span>&#8377;4,970</span></div>
+            <div class="pp-book-total"><span>Total before taxes</span><span id="totalAmt">&#8377;40,467</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Welcome Home -->
+  <section id="villa" class="pp-dark-section">
+    <div class="pp-container pp-welcome-grid">
+      <div class="pp-welcome-text">
+        <div class="pp-eyebrow-gold">&#10023; WELCOME HOME</div>
+        <h2 class="pp-serif-white">An old-Bombay soul, dressed in <em>retro-luxe</em></h2>
+        <p class="pp-dark-p">Welcome to Peacock Perch &mdash; a characterful five-bedroom bungalow tucked into a quiet lane in Chembur. Wrapped in rich walnut panelling, jewel-tone velvet, brick-and-stone textures and soft brass accents, the home is layered, cozy and made for gathering.</p>
+        <p class="pp-dark-p">Five spacious en-suite bedrooms &mdash; each with its own bold, wood-clad character and generous wardrobes &mdash; sit alongside a sunlit living lounge, a second relaxed lounge, an eight-seater dining room and a private balcony.</p>
+        <div class="pp-dark-stats">
+          <div>
+            <strong>100%</strong>
+            <span>5-STAR LOCATION RATING</span>
+          </div>
+          <div>
+            <strong>12</strong>
+            <span>GUESTS WELCOMED</span>
+          </div>
+          <div>
+            <strong>3 yrs</strong>
+            <span>HOSTED BY SPACEZ VILLAS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pp-welcome-media">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="The Peacock Promise">
+        <div class="pp-promise-card">
+          <div class="pp-promise-title">The Peacock Promise</div>
+          <div class="pp-promise-sub">Walnut &middot; Velvet &middot; Brass &middot; Stone</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where You'll Sleep -->
+  <section id="bedrooms" class="pp-section">
+    <div class="pp-container">
+      <div class="pp-eyebrow">WHERE YOU'LL SLEEP</div>
+      <h2 class="pp-serif-title">Five en-suite bedrooms, five personalities</h2>
+      <p class="pp-section-sub">Every bedroom is en-suite with bold wood-clad walls, generous wardrobes and its own jewel-toned character &mdash; sleeping up to 12 guests across 10 beds.</p>
+
+      <div class="pp-bedrooms-grid">
+        <article class="pp-room-card">
+          <div class="pp-room-img">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="Emerald Suite">
+            <span class="pp-room-badge badge-green">EMERALD SUITE</span>
+          </div>
+          <div class="pp-room-body">
+            <div class="pp-room-top"><h3>Emerald Suite</h3><span class="pp-sleeps">sleeps 2</span></div>
+            <div class="pp-beds">1 king bed</div>
+            <p>Jewel-tone velvet headboard, fluted wardrobe and soft brass lamps.</p>
+            <div class="pp-room-foot">EN-SUITE BATHROOM &middot; WALK-IN WARDROBE</div>
+          </div>
+        </article>
+
+        <article class="pp-room-card">
+          <div class="pp-room-img">
+            <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=700&q=80" alt="Walnut Room">
+            <span class="pp-room-badge badge-brown">WALNUT ROOM</span>
+          </div>
+          <div class="pp-room-body">
+            <div class="pp-room-top"><h3>Walnut Room</h3><span class="pp-sleeps">sleeps 4</span></div>
+            <div class="pp-beds">2 queen beds</div>
+            <p>Floor-to-ceiling walnut panelling warmed by amber reading lights.</p>
+            <div class="pp-room-foot">EN-SUITE BATHROOM &middot; WALK-IN WARDROBE</div>
+          </div>
+        </article>
+
+        <article class="pp-room-card">
+          <div class="pp-room-img">
+            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=700&q=80" alt="Peacock Suite">
+            <span class="pp-room-badge badge-teal">PEACOCK SUITE</span>
+          </div>
+          <div class="pp-room-body">
+            <div class="pp-room-top"><h3>Peacock Suite</h3><span class="pp-sleeps">sleeps 4</span></div>
+            <div class="pp-beds">1 king bed + 2 single beds</div>
+            <p>The master &mdash; a teal-and-brass sanctuary with a glowing chandelier.</p>
+            <div class="pp-room-foot">EN-SUITE BATHROOM &middot; WALK-IN WARDROBE</div>
+          </div>
+        </article>
+
+        <article class="pp-room-card">
+          <div class="pp-room-img">
+            <img src="https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=700&q=80" alt="Brass Suite">
+            <span class="pp-room-badge badge-gold">BRASS SUITE</span>
+          </div>
+          <div class="pp-room-body">
+            <div class="pp-room-top"><h3>Brass Suite</h3><span class="pp-sleeps">sleeps 3</span></div>
+            <div class="pp-beds">1 queen bed + 1 single bed</div>
+            <p>Retro Bombay glamour with mirrored brass screens and silk throws.</p>
+            <div class="pp-room-foot">EN-SUITE BATHROOM &middot; WALK-IN WARDROBE</div>
+          </div>
+        </article>
+
+        <article class="pp-room-card">
+          <div class="pp-room-img">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80" alt="Brick & Stone Room">
+            <span class="pp-room-badge badge-burgundy">BRICK &amp; STONE ROOM</span>
+          </div>
+          <div class="pp-room-body">
+            <div class="pp-room-top"><h3>Brick &amp; Stone Room</h3><span class="pp-sleeps">sleeps 2</span></div>
+            <div class="pp-beds">2 single beds</div>
+            <p>Textured brick-and-stone walls, linen bedding and garden light.</p>
+            <div class="pp-room-foot">EN-SUITE BATHROOM &middot; WALK-IN WARDROBE</div>
+          </div>
+        </article>
+
+        <article class="pp-quote-card">
+          <div class="pp-quote-mark">&#10047;</div>
+          <div>
+            <h3>&ldquo;Layered, cozy, and made for gathering.&rdquo;</h3>
+            <p>Five bedrooms &middot; 10 beds &middot; 4 en-suite baths &middot; Sleeps 12</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spaces for Gathering -->
+  <section id="spaces" class="pp-section">
+    <div class="pp-container">
+      <div class="pp-eyebrow">SPACES FOR GATHERING</div>
+      <h2 class="pp-serif-title">Two lounges, a dining room &amp; a balcony</h2>
+
+      <div class="pp-spaces-grid">
+        <div class="pp-space-card pp-space-wide">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="The Sunlit Living Lounge">
+          <div class="pp-space-overlay">
+            <h3>The Sunlit Living Lounge</h3>
+            <p>Floor-to-ceiling windows, jewel-toned velvet sofas and brass-framed mirrors &mdash; the house's beating heart.</p>
+          </div>
+        </div>
+        <div class="pp-space-card">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80" alt="The Library Lounge">
+          <div class="pp-space-overlay">
+            <h3>The Library Lounge</h3>
+            <p>Walnut panelling, warm amber light and vintage tomes for slow afternoons.</p>
+          </div>
+        </div>
+        <div class="pp-space-card">
+          <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80" alt="Eight-Seater Dining Room">
+          <div class="pp-space-overlay">
+            <h3>Eight-Seater Dining Room</h3>
+            <p>A granite-topped table for eight, framed peacock art and green textured walls.</p>
+          </div>
+        </div>
+        <div class="pp-space-card pp-space-wide">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Private Balcony">
+          <div class="pp-space-overlay">
+            <h3>Private Balcony</h3>
+            <p>Greenery, morning chai and quiet Chembur air &mdash; your open-air retreat.</p>
+          </div>
+        </div>
+        <div class="pp-space-card">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80" alt="En-suite Baths">
+          <div class="pp-space-overlay">
+            <h3>En-suite Baths</h3>
+            <p>Four marble baths with brass fixtures and hot-water showers attached to every suite.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What This Place Offers -->
+  <section id="amenities" class="pp-section">
+    <div class="pp-container pp-amenities-grid">
+      <div>
+        <div class="pp-eyebrow">WHAT THIS PLACE OFFERS</div>
+        <h2 class="pp-serif-title">Everything thought of, nothing left wanting</h2>
+        <p class="pp-section-sub">From a fully equipped kitchen to fast Wi-Fi, free parking and air conditioning &mdash; Peacock Perch is set up for long, easy stays with the whole family.</p>
+
+        <div class="pp-amenity-photo">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Free parking">
+          <div class="pp-space-overlay">
+            <p>&ldquo;One of the few places in the area with free parking.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="pp-amenity-list">
+          <div class="pp-amenity-pill"><span>&#127859;</span> Full kitchen</div>
+          <div class="pp-amenity-pill"><span>&#128246;</span> Fast Wi-Fi</div>
+          <div class="pp-amenity-pill"><span>&#128663;</span> Free parking on premises</div>
+          <div class="pp-amenity-pill"><span>&#129530;</span> Washing machine</div>
+          <div class="pp-amenity-pill"><span>&#10052;</span> Air conditioning</div>
+          <div class="pp-amenity-pill"><span>&#128250;</span> TV in every lounge</div>
+          <div class="pp-amenity-pill"><span>&#128719;</span> Fresh bed linen &amp; towels</div>
+          <div class="pp-amenity-pill"><span>&#128085;</span> Iron &amp; hangers</div>
+          <div class="pp-amenity-pill"><span>&#128705;</span> Hot water, 4 en-suites</div>
+          <div class="pp-amenity-pill"><span>&#129523;</span> Luggage drop-off allowed</div>
+          <div class="pp-amenity-pill"><span>&#10024;</span> Housekeeping on request</div>
+          <div class="pp-amenity-pill"><span>&#128106;</span> Family friendly</div>
+        </div>
+
+        <div class="pp-amenity-note">
+          <strong>Please note:</strong> carbon monoxide and smoke alarms are not available at this property.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where You'll Be (Dark Green) -->
+  <section id="location" class="pp-dark-section">
+    <div class="pp-container pp-location-grid">
+      <div>
+        <div class="pp-eyebrow-gold">WHERE YOU'LL BE</div>
+        <h2 class="pp-serif-white">A quiet lane in Chembur, heart of Mumbai</h2>
+        <p class="pp-dark-addr">&#128205; 44/A, Laxmi Colony, Chembur, Mumbai &mdash; exact address shared after booking</p>
+        <p class="pp-dark-p">Tucked down a calm residential lane, Peacock Perch pairs suburban peace with Mumbai's best connectivity. The Eastern Express Highway is minutes away, and guests rate the location five stars &mdash; every single stay.</p>
+
+        <div class="pp-distances-grid">
+          <div class="pp-dist-card"><strong>Diamond Garden, Chembur</strong><span>10 min drive</span></div>
+          <div class="pp-dist-card"><strong>R City Mall, Ghatkopar</strong><span>15 min drive</span></div>
+          <div class="pp-dist-card"><strong>Bandra&ndash;Kurla Complex (BKC)</strong><span>20 min drive</span></div>
+          <div class="pp-dist-card"><strong>CSMT (Victoria Terminus)</strong><span>25 min drive</span></div>
+          <div class="pp-dist-card"><strong>Bandra&ndash;Worli Sea Link</strong><span>25 min drive</span></div>
+          <div class="pp-dist-card"><strong>Chhatrapati Shivaji Intl. Airport</strong><span>25 min drive</span></div>
+        </div>
+      </div>
+
+      <div class="pp-location-media">
+        <div class="pp-map-box">
+          <iframe title="Chembur Mumbai Map" src="https://maps.google.com/maps?q=Chembur,Mumbai&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+        </div>
+        <div class="pp-sealink-box">
+          <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80" alt="Bandra-Worli Sea Link">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guest Reviews -->
+  <section id="reviews" class="pp-section">
+    <div class="pp-container pp-reviews-layout">
+      <div class="pp-reviews-summary">
+        <div class="pp-eyebrow">GUEST REVIEWS</div>
+        <h2 class="pp-serif-title">Loved, every single stay</h2>
+        <div class="pp-score-row">
+          <span class="pp-big-score">5.0</span>
+          <div>
+            <div class="pp-gold-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="pp-score-sub">6 reviews &middot; New on Airbnb, already a guest favourite</div>
+          </div>
+        </div>
+
+        <div class="pp-bars">
+          <div class="pp-bar-row"><span>Cleanliness</span><div class="pp-bar"><div></div></div><strong>5.0</strong></div>
+          <div class="pp-bar-row"><span>Check-in</span><div class="pp-bar"><div></div></div><strong>5.0</strong></div>
+          <div class="pp-bar-row"><span>Accuracy</span><div class="pp-bar"><div></div></div><strong>5.0</strong></div>
+          <div class="pp-bar-row"><span>Location</span><div class="pp-bar"><div></div></div><strong>5.0</strong></div>
+          <div class="pp-bar-row"><span>Value</span><div class="pp-bar"><div></div></div><strong>5.0</strong></div>
+        </div>
+      </div>
+
+      <div class="pp-reviews-cards">
+        <article class="pp-review-card">
+          <div class="pp-rev-top"><span class="pp-gold-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>November 2025</span></div>
+          <p>&ldquo;The bungalow feels like stepping into a quiet, beautiful time &mdash; walnut walls, brass lamps, the green velvet sofas. We were 11 for a family wedding and everyone had their own en-suite. Flawless.&rdquo;</p>
+          <div class="pp-rev-author"><span class="pp-rev-avatar">A</span><div><strong>Ananya</strong><span>Bengaluru, India</span></div></div>
+        </article>
+
+        <article class="pp-review-card">
+          <div class="pp-rev-top"><span class="pp-gold-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>October 2025</span></div>
+          <p>&ldquo;Tucked down a quiet lane but minutes from the highway. The staff greeted us at midnight for self check-in and parking was right outside. Best villa we have stayed at in Mumbai.&rdquo;</p>
+          <div class="pp-rev-author"><span class="pp-rev-avatar">R</span><div><strong>Rohan</strong><span>London, UK</span></div></div>
+        </article>
+
+        <article class="pp-review-card">
+          <div class="pp-rev-top"><span class="pp-gold-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>September 2025</span></div>
+          <p>&ldquo;The eight-seater dining room became our favourite corner &mdash; long dinners, laughter, gorgeous light. Spacez Villas thought of everything. Five stars feels too few.&rdquo;</p>
+          <div class="pp-rev-author"><span class="pp-rev-avatar">M</span><div><strong>Meera &amp; Arjun</strong><span>Delhi, India</span></div></div>
+        </article>
+
+        <article class="pp-review-card">
+          <div class="pp-rev-top"><span class="pp-gold-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>August 2025</span></div>
+          <p>&ldquo;Old-Bombay soul with modern comfort. Every bedroom has its own personality and the AC keeps the whole house cool. Location is unbeatable &mdash; 25 minutes from the airport.&rdquo;</p>
+          <div class="pp-rev-author"><span class="pp-rev-avatar">J</span><div><strong>James</strong><span>Singapore</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust badges -->
+  <section class="pp-section" style="padding-top: 0;">
+    <div class="pp-container">
+      <div class="pp-trust-grid">
+        <div class="pp-trust-card">
+          <div class="pp-trust-icon">&#128737;</div>
+          <div>
+            <h4>Secure booking</h4>
+            <p>Free cancellation up to 48 hours before check-in on eligible stays.</p>
+          </div>
+        </div>
+        <div class="pp-trust-card">
+          <div class="pp-trust-icon">&#128273;</div>
+          <div>
+            <h4>Self check-in</h4>
+            <p>Meet the building staff at the gate &mdash; arrival any time after 2 PM.</p>
+          </div>
+        </div>
+        <div class="pp-trust-card">
+          <div class="pp-trust-icon">&#128172;</div>
+          <div>
+            <h4>Responsive host</h4>
+            <p>Spacez Villas replies within the hour, on call for your whole stay.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Final CTA + Footer -->
+  <footer class="pp-end" style="margin: 10px;">
+    <div class="pp-container">
+      <div class="pp-end-cta">
+        <div class="pp-eyebrow-gold">YOUR OLD-BOMBAY ESCAPE AWAITS</div>
+        <h2 class="pp-end-title">Gather. Linger. Stay a while at Peacock Perch.</h2>
+        <div class="pp-end-btns">
+          <a href="#booking" class="pp-btn-gold">Check availability</a>
+          <a href="#booking" class="pp-end-outline">View on Airbnb</a>
+        </div>
+      </div>
+
+      <div class="pp-end-grid">
+        <div>
+          <div class="pp-end-brand">
+            <span class="pp-end-logo" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                <line x1="16" y1="8" x2="2" y2="22"/>
+                <line x1="17.5" y1="15" x2="9" y2="15"/>
+              </svg>
+            </span>
+            <span>Peacock Perch</span>
+          </div>
+          <p class="pp-end-desc">A characterful 5-bedroom retro-luxe bungalow on a quiet lane in Chembur, Mumbai &mdash; curated and hosted by Spacez Villas.</p>
+        </div>
+        <div>
+          <div class="pp-end-head">THE VILLA</div>
+          <ul>
+            <li><a href="#villa">The Villa</a></li>
+            <li><a href="#bedrooms">Bedrooms</a></li>
+            <li><a href="#spaces">Spaces</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="pp-end-head">EXPLORE</div>
+          <ul>
+            <li><a href="#location">Location &amp; map</a></li>
+            <li><a href="#reviews">Guest reviews</a></li>
+            <li><a href="#booking">Rates &amp; booking</a></li>
+            <li><a href="#booking">Original Airbnb listing</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="pp-end-head">CONTACT</div>
+          <ul>
+            <li>44/A, Laxmi Colony, Chembur</li>
+            <li>Mumbai, Maharashtra</li>
+            <li>Spacez Villas &middot; 3 yrs hosting</li>
+            <li>Check-in 2 PM &middot; Check-out 11 AM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pp-end-bottom">
+        <span>&copy; 2026 Peacock Perch &middot; Spacez Villas. All rights reserved.</span>
+        <span>Crafted with <span style="color:#e11d48;">&#9829;</span> in Mumbai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const minus = document.getElementById('guestMinus');
+    const plus = document.getElementById('guestPlus');
+    const countEl = document.getElementById('guestCount');
+    if (minus && plus && countEl) {
+      let guests = 4;
+      minus.addEventListener('click', () => { if (guests > 1) { guests--; countEl.textContent = guests + (guests === 1 ? ' guest' : ' guests'); } });
+      plus.addEventListener('click', () => { if (guests < 12) { guests++; countEl.textContent = guests + ' guests'; } });
+    }
+    const ci = document.getElementById('ciDate'), co = document.getElementById('coDate');
+    const fmt = n => '\u20B9' + n.toLocaleString('en-IN');
+    function recalc() {
+      if (!ci || !co) return;
+      const n = Math.max(1, Math.round((new Date(co.value) - new Date(ci.value)) / 86400000) || 1);
+      document.getElementById('nightsLbl').textContent = fmt(16499) + ' \u00D7 ' + n + (n === 1 ? ' night' : ' nights');
+      document.getElementById('nightsAmt').textContent = fmt(16499 * n);
+      document.getElementById('totalAmt').textContent = fmt(16499 * n + 2499 + 4970);
+    }
+    if (ci && co) { ci.addEventListener('change', recalc); co.addEventListener('change', recalc); recalc(); }
+  </script>
+</body>
+</html>
